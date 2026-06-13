@@ -1,0 +1,8 @@
+/.vscode/
+/mysql-validation-report.json
+/MYSQL-VALIDATION-REPORT.md
+
+*/target/
+*/data/
+
+*.log

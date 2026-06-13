@@ -1,0 +1,1347 @@
+﻿{
+    "_type":  "export",
+    "__export_format":  4,
+    "__export_date":  "2026-06-13T19:54:04.6571671Z",
+    "__export_source":  "GitHub Copilot",
+    "resources":  [
+                      {
+                          "_id":  "wrk_67e09b8efcc0",
+                          "parentId":  null,
+                          "modified":  1781380444614,
+                          "created":  1781380444614,
+                          "name":  "ATV5-MICROSERVICOS",
+                          "description":  "Colecao Insomnia para a ATV5 com JWT e seis microservicos.",
+                          "scope":  "collection",
+                          "_type":  "workspace"
+                      },
+                      {
+                          "_id":  "env_a06e828a9a55",
+                          "parentId":  "wrk_67e09b8efcc0",
+                          "modified":  1781380444614,
+                          "created":  1781380444614,
+                          "name":  "Base Environment",
+                          "data":  {
+                                       "fim_periodo":  "2026-12-31",
+                                       "veiculo_id":  "1",
+                                       "usuarios_url":  "http://localhost:8083",
+                                       "usuario_funcionario_id":  "3",
+                                       "usuario_cliente_id":  "4",
+                                       "auth_url":  "http://localhost:8081",
+                                       "mercadoria_id":  "1",
+                                       "veiculo_seed_id":  "1",
+                                       "empresa_seed_id":  "1",
+                                       "empresas_url":  "http://localhost:8082",
+                                       "venda_id":  "1",
+                                       "veiculos_url":  "http://localhost:8086",
+                                       "servico_id":  "1",
+                                       "token":  "",
+                                       "usuario_id":  "4",
+                                       "cliente_seed_id":  "4",
+                                       "vendas_url":  "http://localhost:8085",
+                                       "catalogo_url":  "http://localhost:8084",
+                                       "funcionario_seed_id":  "3",
+                                       "inicio_periodo":  "2026-01-01",
+                                       "empresa_id":  "1"
+                                   },
+                          "_type":  "environment"
+                      },
+                      {
+                          "_id":  "fld_5fcac0f38ba1",
+                          "parentId":  "wrk_67e09b8efcc0",
+                          "modified":  1781380444614,
+                          "created":  1781380444614,
+                          "name":  "Auth",
+                          "description":  "",
+                          "environment":  {
+
+                                          },
+                          "environmentPropertyOrder":  null,
+                          "metaSortKey":  -1781380444614,
+                          "_type":  "request_group"
+                      },
+                      {
+                          "_id":  "req_9dc5a7d9d418",
+                          "parentId":  "fld_5fcac0f38ba1",
+                          "modified":  1781380444614,
+                          "created":  1781380444614,
+                          "url":  "{{ _.auth_url }}/auth/login",
+                          "name":  "Login",
+                          "description":  "",
+                          "method":  "POST",
+                          "body":  {
+                                       "mimeType":  "application/json",
+                                       "text":  "{\n  \"nomeUsuario\": \"admin\",\n  \"senha\": \"123456\"\n}"
+                                   },
+                          "parameters":  [
+
+                                         ],
+                          "headers":  [
+                                          {
+                                              "name":  "Content-Type",
+                                              "value":  "application/json"
+                                          }
+                                      ],
+                          "authentication":  {
+
+                                             },
+                          "metaSortKey":  -1781380444614,
+                          "isPrivate":  false,
+                          "settingStoreCookies":  true,
+                          "settingSendCookies":  true,
+                          "settingDisableRenderRequestBody":  false,
+                          "settingEncodeUrl":  true,
+                          "settingRebuildPath":  true,
+                          "settingFollowRedirects":  "global",
+                          "_type":  "request"
+                      },
+                      {
+                          "_id":  "req_636a3afcc275",
+                          "parentId":  "fld_5fcac0f38ba1",
+                          "modified":  1781380444614,
+                          "created":  1781380444614,
+                          "url":  "{{ _.auth_url }}/auth/validate",
+                          "name":  "Validate",
+                          "description":  "",
+                          "method":  "POST",
+                          "body":  {
+                                       "mimeType":  "application/json",
+                                       "text":  "{\n  \"token\": \"{{ _.token }}\"\n}"
+                                   },
+                          "parameters":  [
+
+                                         ],
+                          "headers":  [
+                                          {
+                                              "name":  "Content-Type",
+                                              "value":  "application/json"
+                                          }
+                                      ],
+                          "authentication":  {
+
+                                             },
+                          "metaSortKey":  -1781380444614,
+                          "isPrivate":  false,
+                          "settingStoreCookies":  true,
+                          "settingSendCookies":  true,
+                          "settingDisableRenderRequestBody":  false,
+                          "settingEncodeUrl":  true,
+                          "settingRebuildPath":  true,
+                          "settingFollowRedirects":  "global",
+                          "_type":  "request"
+                      },
+                      {
+                          "_id":  "req_9041d2f6c6d4",
+                          "parentId":  "fld_5fcac0f38ba1",
+                          "modified":  1781380444614,
+                          "created":  1781380444614,
+                          "url":  "{{ _.auth_url }}/auth/refresh",
+                          "name":  "Refresh",
+                          "description":  "",
+                          "method":  "POST",
+                          "body":  {
+                                       "mimeType":  "application/json",
+                                       "text":  "{\n  \"token\": \"{{ _.token }}\"\n}"
+                                   },
+                          "parameters":  [
+
+                                         ],
+                          "headers":  [
+                                          {
+                                              "name":  "Content-Type",
+                                              "value":  "application/json"
+                                          }
+                                      ],
+                          "authentication":  {
+
+                                             },
+                          "metaSortKey":  -1781380444614,
+                          "isPrivate":  false,
+                          "settingStoreCookies":  true,
+                          "settingSendCookies":  true,
+                          "settingDisableRenderRequestBody":  false,
+                          "settingEncodeUrl":  true,
+                          "settingRebuildPath":  true,
+                          "settingFollowRedirects":  "global",
+                          "_type":  "request"
+                      },
+                      {
+                          "_id":  "fld_4de00c90091e",
+                          "parentId":  "wrk_67e09b8efcc0",
+                          "modified":  1781380444614,
+                          "created":  1781380444614,
+                          "name":  "Empresas",
+                          "description":  "",
+                          "environment":  {
+
+                                          },
+                          "environmentPropertyOrder":  null,
+                          "metaSortKey":  -1781380444614,
+                          "_type":  "request_group"
+                      },
+                      {
+                          "_id":  "req_73dfabe0e2fe",
+                          "parentId":  "fld_4de00c90091e",
+                          "modified":  1781380444614,
+                          "created":  1781380444614,
+                          "url":  "{{ _.empresas_url }}/empresas",
+                          "name":  "Criar empresa",
+                          "description":  "",
+                          "method":  "POST",
+                          "body":  {
+                                       "mimeType":  "application/json",
+                                       "text":  "{\n  \"razaoSocial\": \"Oficina Postman LTDA\",\n  \"nomeFantasia\": \"Oficina Postman\",\n  \"endereco\": {\n    \"estado\": \"SP\",\n    \"cidade\": \"Campinas\",\n    \"bairro\": \"Centro\",\n    \"rua\": \"Rua A\",\n    \"numero\": \"100\",\n    \"codigoPostal\": \"13000-000\",\n    \"informacoesAdicionais\": \"Sala 1\"\n  },\n  \"telefones\": [\n    {\n      \"ddd\": \"19\",\n      \"numero\": \"999999999\"\n    }\n  ]\n}"
+                                   },
+                          "parameters":  [
+
+                                         ],
+                          "headers":  [
+                                          {
+                                              "name":  "Content-Type",
+                                              "value":  "application/json"
+                                          },
+                                          {
+                                              "name":  "Authorization",
+                                              "value":  "Bearer {{ _.token }}"
+                                          }
+                                      ],
+                          "authentication":  {
+
+                                             },
+                          "metaSortKey":  -1781380444614,
+                          "isPrivate":  false,
+                          "settingStoreCookies":  true,
+                          "settingSendCookies":  true,
+                          "settingDisableRenderRequestBody":  false,
+                          "settingEncodeUrl":  true,
+                          "settingRebuildPath":  true,
+                          "settingFollowRedirects":  "global",
+                          "_type":  "request"
+                      },
+                      {
+                          "_id":  "req_bd90d22fb372",
+                          "parentId":  "fld_4de00c90091e",
+                          "modified":  1781380444614,
+                          "created":  1781380444614,
+                          "url":  "{{ _.empresas_url }}/empresas",
+                          "name":  "Listar empresas",
+                          "description":  "",
+                          "method":  "GET",
+                          "body":  {
+
+                                   },
+                          "parameters":  [
+
+                                         ],
+                          "headers":  [
+                                          {
+                                              "name":  "Authorization",
+                                              "value":  "Bearer {{ _.token }}"
+                                          }
+                                      ],
+                          "authentication":  {
+
+                                             },
+                          "metaSortKey":  -1781380444614,
+                          "isPrivate":  false,
+                          "settingStoreCookies":  true,
+                          "settingSendCookies":  true,
+                          "settingDisableRenderRequestBody":  false,
+                          "settingEncodeUrl":  true,
+                          "settingRebuildPath":  true,
+                          "settingFollowRedirects":  "global",
+                          "_type":  "request"
+                      },
+                      {
+                          "_id":  "req_afb73a220e14",
+                          "parentId":  "fld_4de00c90091e",
+                          "modified":  1781380444614,
+                          "created":  1781380444614,
+                          "url":  "{{ _.empresas_url }}/empresas/{{ _.empresa_id }}",
+                          "name":  "Buscar empresa por ID",
+                          "description":  "Use 1 para consultar a empresa seed. Se executar Criar empresa, copie o id retornado para a variavel empresa_id antes de buscar outro registro.",
+                          "method":  "GET",
+                          "body":  {
+
+                                   },
+                          "parameters":  [
+
+                                         ],
+                          "headers":  [
+                                          {
+                                              "name":  "Authorization",
+                                              "value":  "Bearer {{ _.token }}"
+                                          }
+                                      ],
+                          "authentication":  {
+
+                                             },
+                          "metaSortKey":  -1781380444614,
+                          "isPrivate":  false,
+                          "settingStoreCookies":  true,
+                          "settingSendCookies":  true,
+                          "settingDisableRenderRequestBody":  false,
+                          "settingEncodeUrl":  true,
+                          "settingRebuildPath":  true,
+                          "settingFollowRedirects":  "global",
+                          "_type":  "request"
+                      },
+                      {
+                          "_id":  "req_b20119a2c2f1",
+                          "parentId":  "fld_4de00c90091e",
+                          "modified":  1781380444614,
+                          "created":  1781380444614,
+                          "url":  "{{ _.empresas_url }}/empresas/{{ _.empresa_id }}",
+                          "name":  "Atualizar empresa",
+                          "description":  "Para evitar 404, use empresa_id=1 apenas para validar leitura basica ou substitua pela resposta de Criar empresa antes de atualizar.",
+                          "method":  "PUT",
+                          "body":  {
+                                       "mimeType":  "application/json",
+                                       "text":  "{\n  \"razaoSocial\": \"Oficina Postman LTDA\",\n  \"nomeFantasia\": \"Oficina Postman Atualizada\",\n  \"endereco\": {\n    \"estado\": \"SP\",\n    \"cidade\": \"Campinas\",\n    \"bairro\": \"Centro\",\n    \"rua\": \"Rua A\",\n    \"numero\": \"101\",\n    \"codigoPostal\": \"13000-000\",\n    \"informacoesAdicionais\": \"Sala 2\"\n  },\n  \"telefones\": [\n    {\n      \"ddd\": \"19\",\n      \"numero\": \"988888888\"\n    }\n  ]\n}"
+                                   },
+                          "parameters":  [
+
+                                         ],
+                          "headers":  [
+                                          {
+                                              "name":  "Content-Type",
+                                              "value":  "application/json"
+                                          },
+                                          {
+                                              "name":  "Authorization",
+                                              "value":  "Bearer {{ _.token }}"
+                                          }
+                                      ],
+                          "authentication":  {
+
+                                             },
+                          "metaSortKey":  -1781380444614,
+                          "isPrivate":  false,
+                          "settingStoreCookies":  true,
+                          "settingSendCookies":  true,
+                          "settingDisableRenderRequestBody":  false,
+                          "settingEncodeUrl":  true,
+                          "settingRebuildPath":  true,
+                          "settingFollowRedirects":  "global",
+                          "_type":  "request"
+                      },
+                      {
+                          "_id":  "req_4140048fde9e",
+                          "parentId":  "fld_4de00c90091e",
+                          "modified":  1781380444614,
+                          "created":  1781380444614,
+                          "url":  "{{ _.empresas_url }}/empresas/{{ _.empresa_id }}",
+                          "name":  "Remover empresa",
+                          "description":  "Nao remova a empresa seed antes dos testes principais. O ideal e criar uma empresa, copiar o id retornado para empresa_id e remover esse registro criado.",
+                          "method":  "DELETE",
+                          "body":  {
+
+                                   },
+                          "parameters":  [
+
+                                         ],
+                          "headers":  [
+                                          {
+                                              "name":  "Authorization",
+                                              "value":  "Bearer {{ _.token }}"
+                                          }
+                                      ],
+                          "authentication":  {
+
+                                             },
+                          "metaSortKey":  -1781380444614,
+                          "isPrivate":  false,
+                          "settingStoreCookies":  true,
+                          "settingSendCookies":  true,
+                          "settingDisableRenderRequestBody":  false,
+                          "settingEncodeUrl":  true,
+                          "settingRebuildPath":  true,
+                          "settingFollowRedirects":  "global",
+                          "_type":  "request"
+                      },
+                      {
+                          "_id":  "fld_cd5aee5e75bb",
+                          "parentId":  "wrk_67e09b8efcc0",
+                          "modified":  1781380444614,
+                          "created":  1781380444614,
+                          "name":  "Usuarios",
+                          "description":  "",
+                          "environment":  {
+
+                                          },
+                          "environmentPropertyOrder":  null,
+                          "metaSortKey":  -1781380444614,
+                          "_type":  "request_group"
+                      },
+                      {
+                          "_id":  "req_a3a1976d9aa6",
+                          "parentId":  "fld_cd5aee5e75bb",
+                          "modified":  1781380444614,
+                          "created":  1781380444614,
+                          "url":  "{{ _.usuarios_url }}/usuarios",
+                          "name":  "Criar usuÃ¡rio cliente",
+                          "description":  "",
+                          "method":  "POST",
+                          "body":  {
+                                       "mimeType":  "application/json",
+                                       "text":  "{\n  \"nome\": \"Cliente Postman\",\n  \"nomeSocial\": \"Cliente Postman\",\n  \"empresaId\": 1,\n  \"perfis\": [\"ROLE_CLIENTE\"],\n  \"endereco\": {\n    \"estado\": \"SP\",\n    \"cidade\": \"Santos\",\n    \"bairro\": \"Centro\",\n    \"rua\": \"Rua Cliente\",\n    \"numero\": \"10\",\n    \"codigoPostal\": \"11000-000\",\n    \"informacoesAdicionais\": \"Casa\"\n  },\n  \"telefones\": [\n    {\n      \"ddd\": \"13\",\n      \"numero\": \"977777771\"\n    }\n  ],\n  \"documentos\": [\n    {\n      \"tipo\": \"CPF\",\n      \"dataEmissao\": \"2024-01-10\",\n      \"numero\": \"12345678910\"\n    }\n  ],\n  \"emails\": [\n    {\n      \"endereco\": \"cliente.postman@example.com\"\n    }\n  ],\n  \"credenciaisUsuarioSenha\": [\n    {\n      \"nomeUsuario\": \"cliente_postman\",\n      \"senha\": \"123456\",\n      \"inativo\": false\n    }\n  ],\n  \"credenciaisCodigoBarra\": [\n    {\n      \"codigo\": 501001,\n      \"inativo\": false\n    }\n  ]\n}"
+                                   },
+                          "parameters":  [
+
+                                         ],
+                          "headers":  [
+                                          {
+                                              "name":  "Content-Type",
+                                              "value":  "application/json"
+                                          },
+                                          {
+                                              "name":  "Authorization",
+                                              "value":  "Bearer {{ _.token }}"
+                                          }
+                                      ],
+                          "authentication":  {
+
+                                             },
+                          "metaSortKey":  -1781380444614,
+                          "isPrivate":  false,
+                          "settingStoreCookies":  true,
+                          "settingSendCookies":  true,
+                          "settingDisableRenderRequestBody":  false,
+                          "settingEncodeUrl":  true,
+                          "settingRebuildPath":  true,
+                          "settingFollowRedirects":  "global",
+                          "_type":  "request"
+                      },
+                      {
+                          "_id":  "req_a67aa7ff1be4",
+                          "parentId":  "fld_cd5aee5e75bb",
+                          "modified":  1781380444614,
+                          "created":  1781380444614,
+                          "url":  "{{ _.usuarios_url }}/usuarios",
+                          "name":  "Criar usuÃ¡rio funcionÃ¡rio",
+                          "description":  "",
+                          "method":  "POST",
+                          "body":  {
+                                       "mimeType":  "application/json",
+                                       "text":  "{\n  \"nome\": \"Funcionario Postman\",\n  \"nomeSocial\": \"Funcionario Postman\",\n  \"empresaId\": 1,\n  \"perfis\": [\"ROLE_VENDEDOR\"],\n  \"endereco\": {\n    \"estado\": \"SP\",\n    \"cidade\": \"Santos\",\n    \"bairro\": \"Centro\",\n    \"rua\": \"Rua Funcionario\",\n    \"numero\": \"20\",\n    \"codigoPostal\": \"11000-000\",\n    \"informacoesAdicionais\": \"Sala 2\"\n  },\n  \"telefones\": [\n    {\n      \"ddd\": \"13\",\n      \"numero\": \"966666661\"\n    }\n  ],\n  \"documentos\": [\n    {\n      \"tipo\": \"CPF\",\n      \"dataEmissao\": \"2024-01-10\",\n      \"numero\": \"12345678911\"\n    }\n  ],\n  \"emails\": [\n    {\n      \"endereco\": \"funcionario.postman@example.com\"\n    }\n  ],\n  \"credenciaisUsuarioSenha\": [\n    {\n      \"nomeUsuario\": \"funcionario_postman\",\n      \"senha\": \"123456\",\n      \"inativo\": false\n    }\n  ],\n  \"credenciaisCodigoBarra\": [\n    {\n      \"codigo\": 501002,\n      \"inativo\": false\n    }\n  ]\n}"
+                                   },
+                          "parameters":  [
+
+                                         ],
+                          "headers":  [
+                                          {
+                                              "name":  "Content-Type",
+                                              "value":  "application/json"
+                                          },
+                                          {
+                                              "name":  "Authorization",
+                                              "value":  "Bearer {{ _.token }}"
+                                          }
+                                      ],
+                          "authentication":  {
+
+                                             },
+                          "metaSortKey":  -1781380444614,
+                          "isPrivate":  false,
+                          "settingStoreCookies":  true,
+                          "settingSendCookies":  true,
+                          "settingDisableRenderRequestBody":  false,
+                          "settingEncodeUrl":  true,
+                          "settingRebuildPath":  true,
+                          "settingFollowRedirects":  "global",
+                          "_type":  "request"
+                      },
+                      {
+                          "_id":  "req_2e50d4143c9d",
+                          "parentId":  "fld_cd5aee5e75bb",
+                          "modified":  1781380444614,
+                          "created":  1781380444614,
+                          "url":  "{{ _.usuarios_url }}/usuarios",
+                          "name":  "Listar usuÃ¡rios",
+                          "description":  "",
+                          "method":  "GET",
+                          "body":  {
+
+                                   },
+                          "parameters":  [
+
+                                         ],
+                          "headers":  [
+                                          {
+                                              "name":  "Authorization",
+                                              "value":  "Bearer {{ _.token }}"
+                                          }
+                                      ],
+                          "authentication":  {
+
+                                             },
+                          "metaSortKey":  -1781380444614,
+                          "isPrivate":  false,
+                          "settingStoreCookies":  true,
+                          "settingSendCookies":  true,
+                          "settingDisableRenderRequestBody":  false,
+                          "settingEncodeUrl":  true,
+                          "settingRebuildPath":  true,
+                          "settingFollowRedirects":  "global",
+                          "_type":  "request"
+                      },
+                      {
+                          "_id":  "req_7ffb662c06cb",
+                          "parentId":  "fld_cd5aee5e75bb",
+                          "modified":  1781380444614,
+                          "created":  1781380444614,
+                          "url":  "{{ _.usuarios_url }}/usuarios/{{ _.usuario_id }}",
+                          "name":  "Buscar usuÃ¡rio por ID",
+                          "description":  "Por padrao, usuario_id=4 aponta para o cliente seed. Se criar um usuario novo, copie o id retornado para usuario_id antes de buscar.",
+                          "method":  "GET",
+                          "body":  {
+
+                                   },
+                          "parameters":  [
+
+                                         ],
+                          "headers":  [
+                                          {
+                                              "name":  "Authorization",
+                                              "value":  "Bearer {{ _.token }}"
+                                          }
+                                      ],
+                          "authentication":  {
+
+                                             },
+                          "metaSortKey":  -1781380444614,
+                          "isPrivate":  false,
+                          "settingStoreCookies":  true,
+                          "settingSendCookies":  true,
+                          "settingDisableRenderRequestBody":  false,
+                          "settingEncodeUrl":  true,
+                          "settingRebuildPath":  true,
+                          "settingFollowRedirects":  "global",
+                          "_type":  "request"
+                      },
+                      {
+                          "_id":  "req_7e92aeab500e",
+                          "parentId":  "fld_cd5aee5e75bb",
+                          "modified":  1781380444614,
+                          "created":  1781380444614,
+                          "url":  "{{ _.usuarios_url }}/usuarios/{{ _.usuario_id }}",
+                          "name":  "Atualizar usuÃ¡rio",
+                          "description":  "Se preferir nao alterar o usuario seed, execute Criar usuario primeiro e substitua usuario_id pelo id retornado antes do update.",
+                          "method":  "PUT",
+                          "body":  {
+                                       "mimeType":  "application/json",
+                                       "text":  "{\n  \"nome\": \"Cliente Postman Atualizado\",\n  \"nomeSocial\": \"Cliente Postman Atualizado\",\n  \"empresaId\": 1,\n  \"perfis\": [\"ROLE_CLIENTE\"],\n  \"endereco\": {\n    \"estado\": \"SP\",\n    \"cidade\": \"Santos\",\n    \"bairro\": \"Centro\",\n    \"rua\": \"Rua Cliente\",\n    \"numero\": \"11\",\n    \"codigoPostal\": \"11000-000\",\n    \"informacoesAdicionais\": \"Casa 2\"\n  },\n  \"telefones\": [\n    {\n      \"ddd\": \"13\",\n      \"numero\": \"977777772\"\n    }\n  ],\n  \"documentos\": [\n    {\n      \"tipo\": \"CPF\",\n      \"dataEmissao\": \"2024-01-10\",\n      \"numero\": \"12345678910\"\n    }\n  ],\n  \"emails\": [\n    {\n      \"endereco\": \"cliente.postman.atualizado@example.com\"\n    }\n  ],\n  \"credenciaisUsuarioSenha\": [\n    {\n      \"nomeUsuario\": \"cliente_postman\",\n      \"senha\": \"123456\",\n      \"inativo\": false\n    }\n  ],\n  \"credenciaisCodigoBarra\": [\n    {\n      \"codigo\": 501001,\n      \"inativo\": false\n    }\n  ]\n}"
+                                   },
+                          "parameters":  [
+
+                                         ],
+                          "headers":  [
+                                          {
+                                              "name":  "Content-Type",
+                                              "value":  "application/json"
+                                          },
+                                          {
+                                              "name":  "Authorization",
+                                              "value":  "Bearer {{ _.token }}"
+                                          }
+                                      ],
+                          "authentication":  {
+
+                                             },
+                          "metaSortKey":  -1781380444614,
+                          "isPrivate":  false,
+                          "settingStoreCookies":  true,
+                          "settingSendCookies":  true,
+                          "settingDisableRenderRequestBody":  false,
+                          "settingEncodeUrl":  true,
+                          "settingRebuildPath":  true,
+                          "settingFollowRedirects":  "global",
+                          "_type":  "request"
+                      },
+                      {
+                          "_id":  "req_4e62009a4029",
+                          "parentId":  "fld_cd5aee5e75bb",
+                          "modified":  1781380444614,
+                          "created":  1781380444614,
+                          "url":  "{{ _.usuarios_url }}/usuarios/{{ _.usuario_id }}",
+                          "name":  "Remover usuÃ¡rio",
+                          "description":  "Para nao afetar os testes seed, use Remover usuario apenas para um id criado anteriormente por Criar usuario.",
+                          "method":  "DELETE",
+                          "body":  {
+
+                                   },
+                          "parameters":  [
+
+                                         ],
+                          "headers":  [
+                                          {
+                                              "name":  "Authorization",
+                                              "value":  "Bearer {{ _.token }}"
+                                          }
+                                      ],
+                          "authentication":  {
+
+                                             },
+                          "metaSortKey":  -1781380444614,
+                          "isPrivate":  false,
+                          "settingStoreCookies":  true,
+                          "settingSendCookies":  true,
+                          "settingDisableRenderRequestBody":  false,
+                          "settingEncodeUrl":  true,
+                          "settingRebuildPath":  true,
+                          "settingFollowRedirects":  "global",
+                          "_type":  "request"
+                      },
+                      {
+                          "_id":  "req_d0b1cd33abaf",
+                          "parentId":  "fld_cd5aee5e75bb",
+                          "modified":  1781380444614,
+                          "created":  1781380444614,
+                          "url":  "{{ _.usuarios_url }}/empresas/{{ _.empresa_seed_id }}/clientes",
+                          "name":  "Listar clientes por empresa",
+                          "description":  "",
+                          "method":  "GET",
+                          "body":  {
+
+                                   },
+                          "parameters":  [
+
+                                         ],
+                          "headers":  [
+                                          {
+                                              "name":  "Authorization",
+                                              "value":  "Bearer {{ _.token }}"
+                                          }
+                                      ],
+                          "authentication":  {
+
+                                             },
+                          "metaSortKey":  -1781380444614,
+                          "isPrivate":  false,
+                          "settingStoreCookies":  true,
+                          "settingSendCookies":  true,
+                          "settingDisableRenderRequestBody":  false,
+                          "settingEncodeUrl":  true,
+                          "settingRebuildPath":  true,
+                          "settingFollowRedirects":  "global",
+                          "_type":  "request"
+                      },
+                      {
+                          "_id":  "req_c8f4caddb4ab",
+                          "parentId":  "fld_cd5aee5e75bb",
+                          "modified":  1781380444614,
+                          "created":  1781380444614,
+                          "url":  "{{ _.usuarios_url }}/empresas/{{ _.empresa_seed_id }}/funcionarios",
+                          "name":  "Listar funcionÃ¡rios por empresa",
+                          "description":  "",
+                          "method":  "GET",
+                          "body":  {
+
+                                   },
+                          "parameters":  [
+
+                                         ],
+                          "headers":  [
+                                          {
+                                              "name":  "Authorization",
+                                              "value":  "Bearer {{ _.token }}"
+                                          }
+                                      ],
+                          "authentication":  {
+
+                                             },
+                          "metaSortKey":  -1781380444614,
+                          "isPrivate":  false,
+                          "settingStoreCookies":  true,
+                          "settingSendCookies":  true,
+                          "settingDisableRenderRequestBody":  false,
+                          "settingEncodeUrl":  true,
+                          "settingRebuildPath":  true,
+                          "settingFollowRedirects":  "global",
+                          "_type":  "request"
+                      },
+                      {
+                          "_id":  "fld_319171486eef",
+                          "parentId":  "wrk_67e09b8efcc0",
+                          "modified":  1781380444614,
+                          "created":  1781380444614,
+                          "name":  "CatÃ¡logo",
+                          "description":  "",
+                          "environment":  {
+
+                                          },
+                          "environmentPropertyOrder":  null,
+                          "metaSortKey":  -1781380444614,
+                          "_type":  "request_group"
+                      },
+                      {
+                          "_id":  "req_14aec6900192",
+                          "parentId":  "fld_319171486eef",
+                          "modified":  1781380444614,
+                          "created":  1781380444614,
+                          "url":  "{{ _.catalogo_url }}/mercadorias",
+                          "name":  "Criar mercadoria",
+                          "description":  "",
+                          "method":  "POST",
+                          "body":  {
+                                       "mimeType":  "application/json",
+                                       "text":  "{\n  \"empresaId\": 1,\n  \"validade\": \"2027-01-10\",\n  \"fabricacao\": \"2026-01-10\",\n  \"nome\": \"Mercadoria Postman\",\n  \"valor\": 49.90,\n  \"quantidade\": 5,\n  \"descricao\": \"Item de teste\"\n}"
+                                   },
+                          "parameters":  [
+
+                                         ],
+                          "headers":  [
+                                          {
+                                              "name":  "Content-Type",
+                                              "value":  "application/json"
+                                          },
+                                          {
+                                              "name":  "Authorization",
+                                              "value":  "Bearer {{ _.token }}"
+                                          }
+                                      ],
+                          "authentication":  {
+
+                                             },
+                          "metaSortKey":  -1781380444614,
+                          "isPrivate":  false,
+                          "settingStoreCookies":  true,
+                          "settingSendCookies":  true,
+                          "settingDisableRenderRequestBody":  false,
+                          "settingEncodeUrl":  true,
+                          "settingRebuildPath":  true,
+                          "settingFollowRedirects":  "global",
+                          "_type":  "request"
+                      },
+                      {
+                          "_id":  "req_4294daee1d3e",
+                          "parentId":  "fld_319171486eef",
+                          "modified":  1781380444614,
+                          "created":  1781380444614,
+                          "url":  "{{ _.catalogo_url }}/mercadorias",
+                          "name":  "Listar mercadorias",
+                          "description":  "",
+                          "method":  "GET",
+                          "body":  {
+
+                                   },
+                          "parameters":  [
+
+                                         ],
+                          "headers":  [
+                                          {
+                                              "name":  "Authorization",
+                                              "value":  "Bearer {{ _.token }}"
+                                          }
+                                      ],
+                          "authentication":  {
+
+                                             },
+                          "metaSortKey":  -1781380444614,
+                          "isPrivate":  false,
+                          "settingStoreCookies":  true,
+                          "settingSendCookies":  true,
+                          "settingDisableRenderRequestBody":  false,
+                          "settingEncodeUrl":  true,
+                          "settingRebuildPath":  true,
+                          "settingFollowRedirects":  "global",
+                          "_type":  "request"
+                      },
+                      {
+                          "_id":  "req_7e7a563cd459",
+                          "parentId":  "fld_319171486eef",
+                          "modified":  1781380444614,
+                          "created":  1781380444614,
+                          "url":  "{{ _.catalogo_url }}/empresas/{{ _.empresa_seed_id }}/mercadorias",
+                          "name":  "Listar mercadorias por empresa",
+                          "description":  "",
+                          "method":  "GET",
+                          "body":  {
+
+                                   },
+                          "parameters":  [
+
+                                         ],
+                          "headers":  [
+                                          {
+                                              "name":  "Authorization",
+                                              "value":  "Bearer {{ _.token }}"
+                                          }
+                                      ],
+                          "authentication":  {
+
+                                             },
+                          "metaSortKey":  -1781380444614,
+                          "isPrivate":  false,
+                          "settingStoreCookies":  true,
+                          "settingSendCookies":  true,
+                          "settingDisableRenderRequestBody":  false,
+                          "settingEncodeUrl":  true,
+                          "settingRebuildPath":  true,
+                          "settingFollowRedirects":  "global",
+                          "_type":  "request"
+                      },
+                      {
+                          "_id":  "req_fa251a0b5759",
+                          "parentId":  "fld_319171486eef",
+                          "modified":  1781380444614,
+                          "created":  1781380444614,
+                          "url":  "{{ _.catalogo_url }}/servicos",
+                          "name":  "Criar serviÃ§o",
+                          "description":  "",
+                          "method":  "POST",
+                          "body":  {
+                                       "mimeType":  "application/json",
+                                       "text":  "{\n  \"empresaId\": 1,\n  \"nome\": \"Servico Postman\",\n  \"valor\": 99.90,\n  \"descricao\": \"Servico de teste\"\n}"
+                                   },
+                          "parameters":  [
+
+                                         ],
+                          "headers":  [
+                                          {
+                                              "name":  "Content-Type",
+                                              "value":  "application/json"
+                                          },
+                                          {
+                                              "name":  "Authorization",
+                                              "value":  "Bearer {{ _.token }}"
+                                          }
+                                      ],
+                          "authentication":  {
+
+                                             },
+                          "metaSortKey":  -1781380444614,
+                          "isPrivate":  false,
+                          "settingStoreCookies":  true,
+                          "settingSendCookies":  true,
+                          "settingDisableRenderRequestBody":  false,
+                          "settingEncodeUrl":  true,
+                          "settingRebuildPath":  true,
+                          "settingFollowRedirects":  "global",
+                          "_type":  "request"
+                      },
+                      {
+                          "_id":  "req_ca1a3e87786e",
+                          "parentId":  "fld_319171486eef",
+                          "modified":  1781380444614,
+                          "created":  1781380444614,
+                          "url":  "{{ _.catalogo_url }}/servicos",
+                          "name":  "Listar serviÃ§os",
+                          "description":  "",
+                          "method":  "GET",
+                          "body":  {
+
+                                   },
+                          "parameters":  [
+
+                                         ],
+                          "headers":  [
+                                          {
+                                              "name":  "Authorization",
+                                              "value":  "Bearer {{ _.token }}"
+                                          }
+                                      ],
+                          "authentication":  {
+
+                                             },
+                          "metaSortKey":  -1781380444614,
+                          "isPrivate":  false,
+                          "settingStoreCookies":  true,
+                          "settingSendCookies":  true,
+                          "settingDisableRenderRequestBody":  false,
+                          "settingEncodeUrl":  true,
+                          "settingRebuildPath":  true,
+                          "settingFollowRedirects":  "global",
+                          "_type":  "request"
+                      },
+                      {
+                          "_id":  "req_a234e48c107e",
+                          "parentId":  "fld_319171486eef",
+                          "modified":  1781380444614,
+                          "created":  1781380444614,
+                          "url":  "{{ _.catalogo_url }}/empresas/{{ _.empresa_seed_id }}/servicos",
+                          "name":  "Listar serviÃ§os por empresa",
+                          "description":  "",
+                          "method":  "GET",
+                          "body":  {
+
+                                   },
+                          "parameters":  [
+
+                                         ],
+                          "headers":  [
+                                          {
+                                              "name":  "Authorization",
+                                              "value":  "Bearer {{ _.token }}"
+                                          }
+                                      ],
+                          "authentication":  {
+
+                                             },
+                          "metaSortKey":  -1781380444614,
+                          "isPrivate":  false,
+                          "settingStoreCookies":  true,
+                          "settingSendCookies":  true,
+                          "settingDisableRenderRequestBody":  false,
+                          "settingEncodeUrl":  true,
+                          "settingRebuildPath":  true,
+                          "settingFollowRedirects":  "global",
+                          "_type":  "request"
+                      },
+                      {
+                          "_id":  "fld_03a55ec0c7f9",
+                          "parentId":  "wrk_67e09b8efcc0",
+                          "modified":  1781380444614,
+                          "created":  1781380444614,
+                          "name":  "Vendas",
+                          "description":  "",
+                          "environment":  {
+
+                                          },
+                          "environmentPropertyOrder":  null,
+                          "metaSortKey":  -1781380444614,
+                          "_type":  "request_group"
+                      },
+                      {
+                          "_id":  "req_b99851eb805b",
+                          "parentId":  "fld_03a55ec0c7f9",
+                          "modified":  1781380444614,
+                          "created":  1781380444614,
+                          "url":  "{{ _.vendas_url }}/vendas",
+                          "name":  "Criar venda",
+                          "description":  "Exemplo baseado nos IDs seed da empresa 1. Se criar veiculo ou usuario diferentes, ajuste as variaveis correspondentes antes de enviar.",
+                          "method":  "POST",
+                          "body":  {
+                                       "mimeType":  "application/json",
+                                       "text":  "{\n  \"identificacao\": \"VEN-POSTMAN-0001\",\n  \"status\": \"ABERTA\",\n  \"clienteId\": {{ _.cliente_seed_id }},\n  \"clienteNomeSnapshot\": \"Cliente Seed\",\n  \"funcionarioId\": {{ _.funcionario_seed_id }},\n  \"funcionarioNomeSnapshot\": \"Vendedor Seed\",\n  \"veiculoId\": {{ _.veiculo_seed_id }},\n  \"veiculoPlacaSnapshot\": \"ABC1D23\",\n  \"empresaId\": {{ _.empresa_seed_id }},\n  \"itens\": [\n    {\n      \"mercadoriaId\": {{ _.mercadoria_id }},\n      \"mercadoriaNomeSnapshot\": \"Filtro de oleo\",\n      \"valorUnitarioSnapshot\": 35.50,\n      \"quantidade\": 1\n    }\n  ],\n  \"servicos\": [\n    {\n      \"servicoId\": {{ _.servico_id }},\n      \"servicoNomeSnapshot\": \"Troca de oleo\",\n      \"valorSnapshot\": 120.00\n    }\n  ]\n}"
+                                   },
+                          "parameters":  [
+
+                                         ],
+                          "headers":  [
+                                          {
+                                              "name":  "Content-Type",
+                                              "value":  "application/json"
+                                          },
+                                          {
+                                              "name":  "Authorization",
+                                              "value":  "Bearer {{ _.token }}"
+                                          }
+                                      ],
+                          "authentication":  {
+
+                                             },
+                          "metaSortKey":  -1781380444614,
+                          "isPrivate":  false,
+                          "settingStoreCookies":  true,
+                          "settingSendCookies":  true,
+                          "settingDisableRenderRequestBody":  false,
+                          "settingEncodeUrl":  true,
+                          "settingRebuildPath":  true,
+                          "settingFollowRedirects":  "global",
+                          "_type":  "request"
+                      },
+                      {
+                          "_id":  "req_540bccef6326",
+                          "parentId":  "fld_03a55ec0c7f9",
+                          "modified":  1781380444614,
+                          "created":  1781380444614,
+                          "url":  "{{ _.vendas_url }}/vendas",
+                          "name":  "Listar vendas",
+                          "description":  "",
+                          "method":  "GET",
+                          "body":  {
+
+                                   },
+                          "parameters":  [
+
+                                         ],
+                          "headers":  [
+                                          {
+                                              "name":  "Authorization",
+                                              "value":  "Bearer {{ _.token }}"
+                                          }
+                                      ],
+                          "authentication":  {
+
+                                             },
+                          "metaSortKey":  -1781380444614,
+                          "isPrivate":  false,
+                          "settingStoreCookies":  true,
+                          "settingSendCookies":  true,
+                          "settingDisableRenderRequestBody":  false,
+                          "settingEncodeUrl":  true,
+                          "settingRebuildPath":  true,
+                          "settingFollowRedirects":  "global",
+                          "_type":  "request"
+                      },
+                      {
+                          "_id":  "req_91391fe6f23a",
+                          "parentId":  "fld_03a55ec0c7f9",
+                          "modified":  1781380444614,
+                          "created":  1781380444614,
+                          "url":  "{{ _.vendas_url }}/vendas/{{ _.venda_id }}",
+                          "name":  "Buscar venda por ID",
+                          "description":  "venda_id=1 aponta para a venda seed. Se criar uma nova venda, copie o id retornado para venda_id antes de buscar.",
+                          "method":  "GET",
+                          "body":  {
+
+                                   },
+                          "parameters":  [
+
+                                         ],
+                          "headers":  [
+                                          {
+                                              "name":  "Authorization",
+                                              "value":  "Bearer {{ _.token }}"
+                                          }
+                                      ],
+                          "authentication":  {
+
+                                             },
+                          "metaSortKey":  -1781380444614,
+                          "isPrivate":  false,
+                          "settingStoreCookies":  true,
+                          "settingSendCookies":  true,
+                          "settingDisableRenderRequestBody":  false,
+                          "settingEncodeUrl":  true,
+                          "settingRebuildPath":  true,
+                          "settingFollowRedirects":  "global",
+                          "_type":  "request"
+                      },
+                      {
+                          "_id":  "req_4ad8cff51d62",
+                          "parentId":  "fld_03a55ec0c7f9",
+                          "modified":  1781380444614,
+                          "created":  1781380444614,
+                          "url":  "{{ _.vendas_url }}/vendas/{{ _.venda_id }}",
+                          "name":  "Atualizar venda",
+                          "description":  "Para editar uma venda criada no teste, execute Criar venda, copie o id para venda_id e so depois rode este request.",
+                          "method":  "PUT",
+                          "body":  {
+                                       "mimeType":  "application/json",
+                                       "text":  "{\n  \"identificacao\": \"VEN-POSTMAN-0001\",\n  \"status\": \"FECHADA\",\n  \"clienteId\": {{ _.cliente_seed_id }},\n  \"clienteNomeSnapshot\": \"Cliente Seed\",\n  \"funcionarioId\": {{ _.funcionario_seed_id }},\n  \"funcionarioNomeSnapshot\": \"Vendedor Seed\",\n  \"veiculoId\": {{ _.veiculo_seed_id }},\n  \"veiculoPlacaSnapshot\": \"ABC1D23\",\n  \"empresaId\": {{ _.empresa_seed_id }},\n  \"itens\": [\n    {\n      \"mercadoriaId\": {{ _.mercadoria_id }},\n      \"mercadoriaNomeSnapshot\": \"Filtro de oleo\",\n      \"valorUnitarioSnapshot\": 35.50,\n      \"quantidade\": 2\n    }\n  ],\n  \"servicos\": [\n    {\n      \"servicoId\": {{ _.servico_id }},\n      \"servicoNomeSnapshot\": \"Troca de oleo\",\n      \"valorSnapshot\": 120.00\n    }\n  ]\n}"
+                                   },
+                          "parameters":  [
+
+                                         ],
+                          "headers":  [
+                                          {
+                                              "name":  "Content-Type",
+                                              "value":  "application/json"
+                                          },
+                                          {
+                                              "name":  "Authorization",
+                                              "value":  "Bearer {{ _.token }}"
+                                          }
+                                      ],
+                          "authentication":  {
+
+                                             },
+                          "metaSortKey":  -1781380444614,
+                          "isPrivate":  false,
+                          "settingStoreCookies":  true,
+                          "settingSendCookies":  true,
+                          "settingDisableRenderRequestBody":  false,
+                          "settingEncodeUrl":  true,
+                          "settingRebuildPath":  true,
+                          "settingFollowRedirects":  "global",
+                          "_type":  "request"
+                      },
+                      {
+                          "_id":  "req_10d79338ba10",
+                          "parentId":  "fld_03a55ec0c7f9",
+                          "modified":  1781380444614,
+                          "created":  1781380444614,
+                          "url":  "{{ _.vendas_url }}/vendas/{{ _.venda_id }}",
+                          "name":  "Remover venda",
+                          "description":  "Evite remover a venda seed antes da avaliacao. Se criar uma nova venda, use o id retornado em venda_id e remova esse registro criado.",
+                          "method":  "DELETE",
+                          "body":  {
+
+                                   },
+                          "parameters":  [
+
+                                         ],
+                          "headers":  [
+                                          {
+                                              "name":  "Authorization",
+                                              "value":  "Bearer {{ _.token }}"
+                                          }
+                                      ],
+                          "authentication":  {
+
+                                             },
+                          "metaSortKey":  -1781380444614,
+                          "isPrivate":  false,
+                          "settingStoreCookies":  true,
+                          "settingSendCookies":  true,
+                          "settingDisableRenderRequestBody":  false,
+                          "settingEncodeUrl":  true,
+                          "settingRebuildPath":  true,
+                          "settingFollowRedirects":  "global",
+                          "_type":  "request"
+                      },
+                      {
+                          "_id":  "req_18a57159e05b",
+                          "parentId":  "fld_03a55ec0c7f9",
+                          "modified":  1781380444614,
+                          "created":  1781380444614,
+                          "url":  "{{ _.vendas_url }}/empresas/{{ _.empresa_seed_id }}/vendas?inicio={{ _.inicio_periodo }}\u0026fim={{ _.fim_periodo }}",
+                          "name":  "Listar vendas por empresa e perÃ­odo",
+                          "description":  "",
+                          "method":  "GET",
+                          "body":  {
+
+                                   },
+                          "parameters":  [
+
+                                         ],
+                          "headers":  [
+                                          {
+                                              "name":  "Authorization",
+                                              "value":  "Bearer {{ _.token }}"
+                                          }
+                                      ],
+                          "authentication":  {
+
+                                             },
+                          "metaSortKey":  -1781380444614,
+                          "isPrivate":  false,
+                          "settingStoreCookies":  true,
+                          "settingSendCookies":  true,
+                          "settingDisableRenderRequestBody":  false,
+                          "settingEncodeUrl":  true,
+                          "settingRebuildPath":  true,
+                          "settingFollowRedirects":  "global",
+                          "_type":  "request"
+                      },
+                      {
+                          "_id":  "fld_11a5a58ba609",
+                          "parentId":  "wrk_67e09b8efcc0",
+                          "modified":  1781380444614,
+                          "created":  1781380444614,
+                          "name":  "VeÃ­culos",
+                          "description":  "",
+                          "environment":  {
+
+                                          },
+                          "environmentPropertyOrder":  null,
+                          "metaSortKey":  -1781380444614,
+                          "_type":  "request_group"
+                      },
+                      {
+                          "_id":  "req_2478aa242f55",
+                          "parentId":  "fld_11a5a58ba609",
+                          "modified":  1781380444614,
+                          "created":  1781380444614,
+                          "url":  "{{ _.veiculos_url }}/veiculos",
+                          "name":  "Criar veÃ­culo",
+                          "description":  "Payload com placa unica para evitar duplicidade. Depois de criar, copie o id retornado para veiculo_id antes de buscar, atualizar ou remover.",
+                          "method":  "POST",
+                          "body":  {
+                                       "mimeType":  "application/json",
+                                       "text":  "{\n  \"tipo\": \"SUV\",\n  \"modelo\": \"Veiculo Postman\",\n  \"placa\": \"TST9B88\",\n  \"proprietarioId\": {{ _.cliente_seed_id }},\n  \"empresaId\": {{ _.empresa_seed_id }}\n}"
+                                   },
+                          "parameters":  [
+
+                                         ],
+                          "headers":  [
+                                          {
+                                              "name":  "Content-Type",
+                                              "value":  "application/json"
+                                          },
+                                          {
+                                              "name":  "Authorization",
+                                              "value":  "Bearer {{ _.token }}"
+                                          }
+                                      ],
+                          "authentication":  {
+
+                                             },
+                          "metaSortKey":  -1781380444614,
+                          "isPrivate":  false,
+                          "settingStoreCookies":  true,
+                          "settingSendCookies":  true,
+                          "settingDisableRenderRequestBody":  false,
+                          "settingEncodeUrl":  true,
+                          "settingRebuildPath":  true,
+                          "settingFollowRedirects":  "global",
+                          "_type":  "request"
+                      },
+                      {
+                          "_id":  "req_003f2333542d",
+                          "parentId":  "fld_11a5a58ba609",
+                          "modified":  1781380444614,
+                          "created":  1781380444614,
+                          "url":  "{{ _.veiculos_url }}/veiculos",
+                          "name":  "Listar veÃ­culos",
+                          "description":  "",
+                          "method":  "GET",
+                          "body":  {
+
+                                   },
+                          "parameters":  [
+
+                                         ],
+                          "headers":  [
+                                          {
+                                              "name":  "Authorization",
+                                              "value":  "Bearer {{ _.token }}"
+                                          }
+                                      ],
+                          "authentication":  {
+
+                                             },
+                          "metaSortKey":  -1781380444614,
+                          "isPrivate":  false,
+                          "settingStoreCookies":  true,
+                          "settingSendCookies":  true,
+                          "settingDisableRenderRequestBody":  false,
+                          "settingEncodeUrl":  true,
+                          "settingRebuildPath":  true,
+                          "settingFollowRedirects":  "global",
+                          "_type":  "request"
+                      },
+                      {
+                          "_id":  "req_663b3c4146d8",
+                          "parentId":  "fld_11a5a58ba609",
+                          "modified":  1781380444614,
+                          "created":  1781380444614,
+                          "url":  "{{ _.veiculos_url }}/veiculos/{{ _.veiculo_id }}",
+                          "name":  "Buscar veÃ­culo por ID",
+                          "description":  "veiculo_id=1 consulta um veiculo seed. Se criar um novo, substitua veiculo_id pelo id retornado antes de buscar.",
+                          "method":  "GET",
+                          "body":  {
+
+                                   },
+                          "parameters":  [
+
+                                         ],
+                          "headers":  [
+                                          {
+                                              "name":  "Authorization",
+                                              "value":  "Bearer {{ _.token }}"
+                                          }
+                                      ],
+                          "authentication":  {
+
+                                             },
+                          "metaSortKey":  -1781380444614,
+                          "isPrivate":  false,
+                          "settingStoreCookies":  true,
+                          "settingSendCookies":  true,
+                          "settingDisableRenderRequestBody":  false,
+                          "settingEncodeUrl":  true,
+                          "settingRebuildPath":  true,
+                          "settingFollowRedirects":  "global",
+                          "_type":  "request"
+                      },
+                      {
+                          "_id":  "req_880d106fbf20",
+                          "parentId":  "fld_11a5a58ba609",
+                          "modified":  1781380444614,
+                          "created":  1781380444614,
+                          "url":  "{{ _.veiculos_url }}/veiculos/{{ _.veiculo_id }}",
+                          "name":  "Atualizar veÃ­culo",
+                          "description":  "Use uma placa diferente da seed e, de preferencia, atualize um registro criado por voce apos copiar o id para veiculo_id.",
+                          "method":  "PUT",
+                          "body":  {
+                                       "mimeType":  "application/json",
+                                       "text":  "{\n  \"tipo\": \"SUV\",\n  \"modelo\": \"Veiculo Postman Atualizado\",\n  \"placa\": \"UPD9B88\",\n  \"proprietarioId\": {{ _.cliente_seed_id }},\n  \"empresaId\": {{ _.empresa_seed_id }}\n}"
+                                   },
+                          "parameters":  [
+
+                                         ],
+                          "headers":  [
+                                          {
+                                              "name":  "Content-Type",
+                                              "value":  "application/json"
+                                          },
+                                          {
+                                              "name":  "Authorization",
+                                              "value":  "Bearer {{ _.token }}"
+                                          }
+                                      ],
+                          "authentication":  {
+
+                                             },
+                          "metaSortKey":  -1781380444614,
+                          "isPrivate":  false,
+                          "settingStoreCookies":  true,
+                          "settingSendCookies":  true,
+                          "settingDisableRenderRequestBody":  false,
+                          "settingEncodeUrl":  true,
+                          "settingRebuildPath":  true,
+                          "settingFollowRedirects":  "global",
+                          "_type":  "request"
+                      },
+                      {
+                          "_id":  "req_502cbe512c05",
+                          "parentId":  "fld_11a5a58ba609",
+                          "modified":  1781380444614,
+                          "created":  1781380444614,
+                          "url":  "{{ _.veiculos_url }}/veiculos/{{ _.veiculo_id }}",
+                          "name":  "Remover veÃ­culo",
+                          "description":  "Para nao afetar o seed, remova de preferencia um veiculo criado anteriormente e salvo em veiculo_id.",
+                          "method":  "DELETE",
+                          "body":  {
+
+                                   },
+                          "parameters":  [
+
+                                         ],
+                          "headers":  [
+                                          {
+                                              "name":  "Authorization",
+                                              "value":  "Bearer {{ _.token }}"
+                                          }
+                                      ],
+                          "authentication":  {
+
+                                             },
+                          "metaSortKey":  -1781380444614,
+                          "isPrivate":  false,
+                          "settingStoreCookies":  true,
+                          "settingSendCookies":  true,
+                          "settingDisableRenderRequestBody":  false,
+                          "settingEncodeUrl":  true,
+                          "settingRebuildPath":  true,
+                          "settingFollowRedirects":  "global",
+                          "_type":  "request"
+                      },
+                      {
+                          "_id":  "req_2bbb7c17482a",
+                          "parentId":  "fld_11a5a58ba609",
+                          "modified":  1781380444614,
+                          "created":  1781380444614,
+                          "url":  "{{ _.veiculos_url }}/empresas/{{ _.empresa_seed_id }}/veiculos",
+                          "name":  "Listar veÃ­culos por empresa",
+                          "description":  "",
+                          "method":  "GET",
+                          "body":  {
+
+                                   },
+                          "parameters":  [
+
+                                         ],
+                          "headers":  [
+                                          {
+                                              "name":  "Authorization",
+                                              "value":  "Bearer {{ _.token }}"
+                                          }
+                                      ],
+                          "authentication":  {
+
+                                             },
+                          "metaSortKey":  -1781380444614,
+                          "isPrivate":  false,
+                          "settingStoreCookies":  true,
+                          "settingSendCookies":  true,
+                          "settingDisableRenderRequestBody":  false,
+                          "settingEncodeUrl":  true,
+                          "settingRebuildPath":  true,
+                          "settingFollowRedirects":  "global",
+                          "_type":  "request"
+                      }
+                  ]
+}
